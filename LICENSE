@@ -1,21 +1,48 @@
-MIT License
+# ✨ AI Presentation
+**Версия 1.0 • Windows Desktop Edition**
 
-Copyright (c) 2026 NULLER-Company
+Интеллектуальная система генерации презентаций PowerPoint (`.pptx`). Приложение автоматически проектирует структуру слайдов, проверяет сгенерированный скрипт на безопасность в отдельном изолированном чате и сохраняет готовый файл прямо на Рабочий стол.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+В качестве движка программа использует **бесплатный ИИ-поиск** и работает через автоматизированный браузер **Chromium** — вам не понадобятся платные API-ключи или подписки.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## 🚀 Основные возможности
+* **Бесплатная генерация без API-ключей:** взаимодействие с нейросетью происходит напрямую через встроенный браузер Chromium.
+* **Генерация структурированных слайдов в Холсте (Canvas):** создание логичной структуры, контента и визуального оформления презентации.
+* **Обязательный аудит безопасности:** каждый сгенерированный скрипт перед выполнением проходит проверку в отдельном изолированном чате.
+* **Автосохранение и очистка:** готовый файл `.pptx` автоматически сохраняется на Рабочий стол, а временные данные удаляются.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+## 📥 Установка и запуск
+
+### Вариант 1: Готовая программа (для Windows)
+1. Перейдите в раздел **[Releases](../../releases)** справа.
+2. Скачайте актуальную сборку `AI Presentation.exe`.
+3. Запустите приложение и дождитесь открытия окна управления.
+
+### Вариант 2: Запуск из исходного кода
+1. Клонируйте репозиторий:
+   ```bash
+   git clone https://github.com
+   cd ai-presentation
+   ```
+2. Установите зависимости (убедитесь, что установлен Python 3.8+):
+   ```bash
+   pip install -r requirements.txt
+   ```
+   *(Если используется Playwright, выполните дополнительно `playwright install chromium`)*
+3. Запустите главный скрипт:
+   ```bash
+   python main.py
+   ```
+
+## 🛠 Сборка в `.exe`
+Для самостоятельной компиляции проекта в исполняемый файл запустите скрипт:
+```bash
+python build_exe.py
+```
+Готовый файл появится в папке `dist/`.
+
+## ⚠️ Примечание
+При первом запуске программа создаст локальную папку `chrome_profile` для корректной работы сессии браузера Chromium. Не удаляйте её во время работы приложения.
+
+## 📄 Лицензия
+Проект распространяется с открытым исходным кодом по лицензии MIT.
