@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>AI Presentation</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & WINDOWS 11 FLUENT / MICA SYSTEM VARIABLES (DEEP DARK)
+       ========================================================================== */
+    :root {
+      /* Surface & Mica Layers (Deeper Graphite-Obsidian Dark Default) */
+      --win-bg-base: #03050a;
+      --win-bg-deep: #010205;
+      --win-mica-layer: rgba(10, 15, 28, 0.78);
+      --win-mica-elevated: rgba(13, 19, 35, 0.86);
+      --win-mica-solid: #0a0f1d;
+      --win-mica-flyout: rgba(11, 16, 30, 0.94);
+      --win-mica-hover: rgba(22, 33, 58, 0.82);
+      --win-mica-active: rgba(28, 43, 76, 0.90);
+
+      /* Fluent 1px Hairline Borders & Top Specular Highlights */
+      --win-border-subtle: rgba(148, 185, 255, 0.08);
+      --win-border-card: rgba(120, 170, 255, 0.13);
+      --win-border-strong: rgba(59, 130, 246, 0.40);
+      --win-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      --win-specular-dialog: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+
+      /* Typography Colors */
+      --win-text-primary: #f1f5fb;
+      --win-text-secondary: #8e9fb8;
+      --win-text-tertiary: #566682;
+      --win-text-disabled: #3a465c;
+
+      /* Neon Blue & Cyan Accents */
+      --neon-blue: #3b82f6;
+      --neon-blue-bright: #60a5fa;
+      --neon-cyan: #38bdf8;
+      --neon-electric: #00d2ff;
+      --neon-core: #7dd3fc;
+
+      /* Neon Glows & Ambient Background Aura (Subtle & Deep) */
+      --neon-text-glow:
+        0 0 8px rgba(56, 189, 248, 0.85),
+        0 0 20px rgba(59, 130, 246, 0.62),
+        0 0 38px rgba(0, 210, 255, 0.38);
+      --neon-svg-glow: drop-shadow(0 0 6px rgba(56, 189, 248, 0.95))
+        drop-shadow(0 0 14px rgba(59, 130, 246, 0.75));
+      --ambient-aura-1: rgba(29, 78, 216, 0.10);
+      --ambient-aura-2: rgba(14, 165, 233, 0.075);
+      --ambient-aura-3: rgba(59, 130, 246, 0.055);
+
+      /* Star Logo & Subtle Watermark Pattern */
+      --star-body-fill: #f8fafc;
+      --watermark-stroke: rgba(56, 189, 248, 0.055);
+
+      /* Functional Status Colors */
+      --status-success: #22c55e;
+      --status-success-glow: rgba(34, 197, 94, 0.35);
+      --status-danger: #ef4444;
+      --status-danger-bg: rgba(239, 68, 68, 0.13);
+      --status-danger-border: rgba(239, 68, 68, 0.38);
+      --status-danger-text: #fca5a5;
+
+      /* Controls & Tracks */
+      --track-surface: rgba(148, 163, 184, 0.12);
+      --switch-off-bg: rgba(10, 15, 28, 0.75);
+      --switch-off-border: rgba(148, 163, 184, 0.34);
+      --switch-knob-off: #cbd5e1;
+      --switch-knob-on: #ffffff;
+
+      /* Windows 11 Elevation Shadows */
+      --win-shadow-card:
+        0 28px 72px -12px rgba(0, 0, 0, 0.82),
+        0 10px 28px -6px rgba(0, 0, 0, 0.60);
+      --win-shadow-flyout:
+        0 32px 76px -10px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(120, 170, 255, 0.14);
+      --win-shadow-input-focus:
+        0 28px 76px -10px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(56, 189, 248, 0.52),
+        0 0 38px -4px rgba(59, 130, 246, 0.28);
+
+      /* Fluent Motion Timing Curves */
+      --fluent-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+      --fluent-accelerate: cubic-bezier(0.7, 0, 1, 0.5);
+      --fluent-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --fluent-standard: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      /* Layout Proportions Scaled for Desktop Windows Window */
+      --header-height: 76px;
+      --workspace-max-width: 1040px;
+      --radius-window: 24px;
+      --radius-card: 20px;
+      --radius-flyout: 18px;
+      --radius-control: 12px;
+    }
+
+    /* ==========================================================================
+       2. LIGHT THEME OVERRIDES (WINDOWS 11 LIGHT MICA)
+       ========================================================================== */
+    html[data-theme="light"] {
+      --win-bg-base: #eef4fc;
+      --win-bg-deep: #e2ecf9;
+      --win-mica-layer: rgba(255, 255, 255, 0.80);
+      --win-mica-elevated: rgba(255, 255, 255, 0.92);
+      --win-mica-solid: #ffffff;
+      --win-mica-flyout: rgba(255, 255, 255, 0.96);
+      --win-mica-hover: rgba(235, 243, 255, 0.92);
+      --win-mica-active: rgba(222, 235, 255, 0.98);
+
+      --win-border-subtle: rgba(37, 99, 235, 0.11);
+      --win-border-card: rgba(37, 99, 235, 0.18);
+      --win-border-strong: rgba(37, 99, 235, 0.45);
+      --win-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+      --win-specular-dialog: inset 0 1px 0 0 rgba(255, 255, 255, 1);
+
+      --win-text-primary: #0c1526;
+      --win-text-secondary: #475875;
+      --win-text-tertiary: #7384a3;
+      --win-text-disabled: #a0aec4;
+
+      --neon-blue: #2563eb;
+      --neon-blue-bright: #1d4ed8;
+      --neon-cyan: #0284c7;
+      --neon-electric: #0ea5e9;
+      --neon-core: #0369a1;
+
+      --neon-text-glow:
+        0 0 10px rgba(14, 165, 233, 0.55),
+        0 0 22px rgba(37, 99, 235, 0.35);
+      --neon-svg-glow: drop-shadow(0 0 5px rgba(14, 165, 233, 0.72))
+        drop-shadow(0 0 12px rgba(37, 99, 235, 0.45));
+      --ambient-aura-1: rgba(59, 130, 246, 0.13);
+      --ambient-aura-2: rgba(14, 165, 233, 0.11);
+      --ambient-aura-3: rgba(99, 102, 241, 0.07);
+
+      --star-body-fill: #131c2e;
+      --watermark-stroke: rgba(37, 99, 235, 0.08);
+
+      --status-success: #16a34a;
+      --status-success-glow: rgba(22, 163, 74, 0.25);
+      --status-danger: #dc2626;
+      --status-danger-bg: rgba(220, 38, 38, 0.08);
+      --status-danger-border: rgba(220, 38, 38, 0.30);
+      --status-danger-text: #b91c1c;
+
+      --track-surface: rgba(15, 23, 42, 0.08);
+      --switch-off-bg: rgba(226, 232, 240, 0.85);
+      --switch-off-border: rgba(100, 116, 139, 0.45);
+      --switch-knob-off: #475569;
+      --switch-knob-on: #ffffff;
+
+      --win-shadow-card:
+        0 20px 55px -12px rgba(15, 35, 75, 0.12),
+        0 6px 20px -4px rgba(15, 35, 75, 0.06);
+      --win-shadow-flyout:
+        0 24px 60px -10px rgba(15, 35, 75, 0.18),
+        0 0 0 1px rgba(37, 99, 235, 0.14);
+      --win-shadow-input-focus:
+        0 22px 60px -10px rgba(37, 99, 235, 0.16),
+        0 0 0 1px rgba(37, 99, 235, 0.45),
+        0 0 32px -4px rgba(14, 165, 233, 0.20);
+    }
+
+    /* ==========================================================================
+       3. GLOBAL RESET & BASE WINDOW FRAME
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      height: 100%;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--win-bg-base);
+      color: var(--win-text-primary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: background-color 0.42s var(--fluent-standard), color 0.35s var(--fluent-standard);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Windows 11 Thin Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.45);
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    /* ==========================================================================
+       4. AMBIENT NEON BACKGROUND AURA & MICA LAYER (DEEP DARK)
+       ========================================================================== */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 44%, var(--ambient-aura-1) 0%, transparent 56%),
+        radial-gradient(circle at 20% 18%, var(--ambient-aura-2) 0%, transparent 46%),
+        radial-gradient(circle at 80% 82%, var(--ambient-aura-3) 0%, transparent 50%),
+        linear-gradient(180deg, var(--win-bg-base) 0%, var(--win-bg-deep) 100%);
+    }
+
+    .neon-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(105px);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .neon-orb-primary {
+      width: 660px;
+      height: 660px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(14, 165, 233, 0.05) 48%, transparent 72%);
+      animation: orbBreathePrimary 12s ease-in-out infinite;
+    }
+
+    .neon-orb-secondary {
+      width: 500px;
+      height: 500px;
+      top: 14%;
+      left: 15%;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.08) 0%, transparent 70%);
+      animation: orbDriftLeft 17s ease-in-out infinite;
+    }
+
+    .neon-orb-tertiary {
+      width: 540px;
+      height: 540px;
+      bottom: 8%;
+      right: 12%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.10) 0%, transparent 70%);
+      animation: orbDriftRight 19s ease-in-out infinite;
+    }
+
+    .ambient-backdrop.active-boost .neon-orb-primary {
+      animation: orbBreatheActive 3.4s ease-in-out infinite;
+    }
+
+    /* Subtle Fluent Micro-Grid Overlay */
+    .fluent-noise-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        radial-gradient(rgba(148, 185, 255, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 30%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 30%, transparent 95%);
+    }
+
+    /* ==========================================================================
+       5. BACKGROUND WATERMARK LOGO ("ФОН" - TRANSPARENT CUTOUTS & SUBTLE PATTERN)
+       ========================================================================== */
+    .watermark-stage {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(72vw, 660px);
+      height: min(72vw, 660px);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      opacity: 0.42;
+      will-change: transform, opacity;
+      animation: watermarkFloat 16s ease-in-out infinite;
+      transition: opacity 0.6s ease;
+    }
+
+    .watermark-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transition: transform 0.6s var(--fluent-decelerate);
+    }
+
+    .watermark-stage.generating {
+      opacity: 0.65;
+    }
+
+    /* ==========================================================================
+       6. WINDOWS 11 APP TITLEBAR / TOP HEADER
+       ========================================================================== */
+    .app-titlebar {
+      position: relative;
+      z-index: 30;
+      height: var(--header-height);
+      width: 100%;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--win-border-subtle);
+      background: linear-gradient(180deg, rgba(6, 9, 18, 0.72) 0%, rgba(6, 9, 18, 0.28) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: fluentEntranceDown 0.65s var(--fluent-decelerate) 0.05s forwards;
+    }
+
+    html[data-theme="light"] .app-titlebar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.26) 100%);
+    }
+
+    .titlebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .titlebar-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--win-mica-elevated);
+      border: 1px solid var(--win-border-card);
+      box-shadow: var(--win-specular-top), 0 6px 18px rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--fluent-spring), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .titlebar-brand:hover .titlebar-icon-wrap {
+      transform: scale(1.06) rotate(-4deg);
+      border-color: var(--win-border-strong);
+      box-shadow: var(--win-specular-top), 0 0 20px rgba(56, 189, 248, 0.28);
+    }
+
+    .titlebar-icon-wrap svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .titlebar-name {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--win-text-primary);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.26em;
+    }
+
+    .titlebar-subtag {
+      margin-left: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.20);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    /* Neon "I" Typography Highlight */
+    .neon-letter-i {
+      display: inline-block;
+      color: var(--neon-core);
+      text-shadow: var(--neon-text-glow);
+      font-weight: 800;
+      position: relative;
+      animation: neonLetterPulse 3.8s ease-in-out infinite;
+    }
+
+    /* Settings Button & Windows 11 Flyout */
+    .titlebar-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .win-icon-button {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--win-border-card);
+      background: var(--win-mica-layer);
+      box-shadow: var(--win-specular-top), 0 6px 18px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--win-text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition:
+        background-color 0.22s var(--fluent-standard),
+        border-color 0.22s var(--fluent-standard),
+        transform 0.3s var(--fluent-spring),
+        box-shadow 0.25s ease;
+    }
+
+    .win-icon-button:hover {
+      background: var(--win-mica-hover);
+      border-color: var(--win-border-strong);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: var(--win-specular-top), 0 8px 24px rgba(59, 130, 246, 0.22);
+    }
+
+    .win-icon-button:active {
+      transform: scale(0.95);
+    }
+
+    .win-icon-button svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.55s var(--fluent-spring);
+    }
+
+    .win-icon-button.active {
+      background: var(--win-mica-active);
+      border-color: var(--neon-cyan);
+      box-shadow: var(--win-specular-top), 0 0 22px rgba(56, 189, 248, 0.28);
+    }
+
+    .win-icon-button.active svg {
+      transform: rotate(90deg);
+    }
+
+    /* Windows 11 Flyout Menu */
+    .win-flyout-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 316px;
+      background: var(--win-mica-flyout);
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      border: 1px solid var(--win-border-card);
+      border-radius: var(--radius-flyout);
+      box-shadow: var(--win-shadow-flyout), var(--win-specular-dialog);
+      padding: 10px;
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(-12px) scale(0.95);
+      transform-origin: top right;
+      pointer-events: none;
+      transition:
+        opacity 0.24s var(--fluent-decelerate),
+        transform 0.34s var(--fluent-spring);
+    }
+
+    .win-flyout-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .flyout-section-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--win-text-tertiary);
+      padding: 6px 12px 8px;
+    }
+
+    .flyout-row {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--win-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-align: left;
+      transition:
+        background-color 0.2s var(--fluent-standard),
+        border-color 0.2s var(--fluent-standard),
+        transform 0.2s var(--fluent-standard);
+    }
+
+    .flyout-row:hover {
+      background: var(--win-mica-hover);
+      border-color: var(--win-border-subtle);
+    }
+
+    .flyout-row:active {
+      transform: scale(0.985);
+    }
+
+    .flyout-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .flyout-row-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: var(--neon-cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .flyout-row-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .flyout-divider {
+      height: 1px;
+      background: var(--win-border-subtle);
+      margin: 6px 8px;
+    }
+
+    /* Native Windows 11 Toggle Switch */
+    .win-toggle-switch {
+      width: 46px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--switch-off-bg);
+      border: 1.5px solid var(--switch-off-border);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      flex-shrink: 0;
+      transition:
+        background-color 0.28s var(--fluent-decelerate),
+        border-color 0.28s var(--fluent-decelerate),
+        box-shadow 0.28s ease;
+    }
+
+    .win-toggle-knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--switch-knob-off);
+      transform: translateX(1px);
+      transition:
+        transform 0.34s var(--fluent-spring),
+        width 0.22s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .flyout-row:hover .win-toggle-knob {
+      width: 19px;
+    }
+
+    .win-toggle-switch.checked {
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    .win-toggle-switch.checked .win-toggle-knob {
+      background: var(--switch-knob-on);
+      transform: translateX(22px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .flyout-row:hover .win-toggle-switch.checked .win-toggle-knob {
+      transform: translateX(19px);
+    }
+
+    /* Windows 11 Segmented Language Pill */
+    .win-segmented-pill {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 84px;
+      height: 30px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--track-surface);
+      border: 1px solid var(--win-border-subtle);
+      flex-shrink: 0;
+    }
+
+    .win-segmented-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.4);
+      transition: transform 0.34s var(--fluent-spring);
+    }
+
+    .win-segmented-pill[data-active="en"] .win-segmented-thumb {
+      transform: translateX(100%);
+    }
+
+    .win-segmented-label {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--win-text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .win-segmented-pill[data-active="ru"] .win-segmented-label[data-val="ru"],
+    .win-segmented-pill[data-active="en"] .win-segmented-label[data-val="en"] {
+      color: #ffffff;
+    }
+
+    .flyout-arrow {
+      color: var(--win-text-tertiary);
+      transition: transform 0.25s var(--fluent-spring), color 0.25s ease;
+    }
+
+    .flyout-row:hover .flyout-arrow {
+      transform: translateX(3px);
+      color: var(--neon-cyan);
+    }
+
+    /* ==========================================================================
+       7. FLOATING WINDOWS 11 TOAST NOTIFICATION PILL
+       ========================================================================== */
+    .win-toast-pill {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translate(-50%, -100px) scale(0.92);
+      opacity: 0;
+      z-index: 120;
+      background: var(--win-mica-flyout);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--win-border-strong);
+      box-shadow: var(--win-shadow-flyout), var(--win-specular-dialog), 0 0 28px rgba(56, 189, 248, 0.22);
+      padding: 12px 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--win-text-primary);
+      pointer-events: none;
+      transition:
+        transform 0.48s var(--fluent-spring),
+        opacity 0.32s var(--fluent-decelerate),
+        border-color 0.3s ease;
+    }
+
+    .win-toast-pill.show {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+    }
+
+    .toast-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 12px var(--neon-cyan), 0 0 22px var(--neon-blue);
+      flex-shrink: 0;
+    }
+
+    .win-toast-pill.is-done {
+      border-color: rgba(34, 197, 94, 0.5);
+      box-shadow: var(--win-shadow-flyout), var(--win-specular-dialog), 0 0 28px var(--status-success-glow);
+    }
+
+    .win-toast-pill.is-done .toast-indicator {
+      background: var(--status-success);
+      box-shadow: 0 0 12px var(--status-success), 0 0 22px var(--status-success-glow);
+    }
+
+    /* ==========================================================================
+       8. MAIN CENTER WORKSPACE (SCALED FOR FULL WINDOWS DESKTOP APP)
+       ========================================================================== */
+    .app-workspace {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      max-width: var(--workspace-max-width);
+      margin: 0 auto;
+      padding: 32px 40px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 42px;
+    }
+
+    /* Hero Logo & Title Block */
+    .hero-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      animation: fluentEntranceUp 0.75s var(--fluent-decelerate) 0.14s forwards;
+    }
+
+    .hero-emblem-container {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-emblem-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 32px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(59, 130, 246, 0.05) 55%, transparent 75%);
+      filter: blur(12px);
+      animation: emblemHaloPulse 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero-emblem-svg {
+      width: 92px;
+      height: 92px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.55));
+      transition: transform 0.6s var(--fluent-spring);
+    }
+
+    .hero-emblem-container:hover .hero-emblem-svg {
+      transform: scale(1.06);
+    }
+
+    .hero-emblem-container.is-active .hero-emblem-svg {
+      animation: emblemActiveFloat 3.2s ease-in-out infinite;
+    }
+
+    .hero-emblem-container.is-active .hero-emblem-ring {
+      animation: emblemHaloActive 1.8s ease-in-out infinite;
+    }
+
+    .hero-heading {
+      font-size: clamp(38px, 5vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--win-text-primary);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.24em;
+    }
+
+    .hero-subtitle {
+      font-size: 16.5px;
+      font-weight: 400;
+      color: var(--win-text-secondary);
+      max-width: 580px;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       9. COMMAND DOCK: PROGRESS CARD, ERROR BANNER & LARGE PROMPT INPUT
+       ========================================================================== */
+    .command-dock {
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fluentEntranceUp 0.8s var(--fluent-decelerate) 0.24s forwards;
+    }
+
+    /* Progress Card (Smooth Expandable Windows 11 Card) */
+    .progress-card {
+      width: 100%;
+      background: var(--win-mica-elevated);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      border: 1px solid var(--win-border-card);
+      box-shadow: var(--win-shadow-card), var(--win-specular-top);
+      border-radius: var(--radius-card);
+      padding: 0 24px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(10px) scale(0.985);
+      transition:
+        max-height 0.48s var(--fluent-decelerate),
+        opacity 0.34s var(--fluent-decelerate),
+        padding 0.42s var(--fluent-decelerate),
+        transform 0.45s var(--fluent-spring),
+        border-color 0.3s ease;
+    }
+
+    .progress-card.visible {
+      max-height: 140px;
+      opacity: 1;
+      padding: 18px 24px;
+      transform: translateY(0) scale(1);
+    }
+
+    .progress-card.completed {
+      border-color: rgba(34, 197, 94, 0.48);
+    }
+
+    .progress-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 13px;
+    }
+
+    .progress-phase-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .phase-beacon {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 12px var(--neon-cyan), 0 0 22px var(--neon-blue);
+      flex-shrink: 0;
+      animation: beaconPulse 1.5s ease-in-out infinite;
+    }
+
+    .progress-card.completed .phase-beacon {
+      background: var(--status-success);
+      box-shadow: 0 0 12px var(--status-success);
+      animation: none;
+    }
+
+    .progress-phase-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--win-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-counter-pill {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--neon-cyan);
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .progress-card.completed .progress-counter-pill {
+      color: var(--status-success);
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--track-surface);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-blue) 0%, var(--neon-cyan) 60%, var(--neon-electric) 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+      position: relative;
+      overflow: hidden;
+      transition:
+        width 0.65s var(--fluent-decelerate),
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+        /* Footer Disclaimer */
+    .app-footer-disclaimer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 0 24px 20px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--win-text-tertiary);
+      opacity: 0;
+      animation: fluentEntranceUp 0.8s var(--fluent-decelerate) 0.34s forwards;
+    }
+
+    .app-footer-disclaimer span {
+      display: inline-block;
+      max-width: 780px;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        transparent 100%
+      );
+      transform: translateX(-100%);
+      animation: fluentProgressShimmer 1.9s infinite;
+    }
+
+    .progress-card.completed .progress-fill {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      box-shadow: 0 0 16px var(--status-success-glow);
+    }
+
+    .progress-card.completed .progress-fill::after {
+      display: none;
+    }
+
+    /* Error Alert Card */
+    .error-card {
+      display: none;
+      width: 100%;
+      background: var(--status-danger-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--status-danger-border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      color: var(--status-danger-text);
+      font-size: 14px;
+      line-height: 1.5;
+      align-items: flex-start;
+      gap: 12px;
+      animation: fluentEntranceUp 0.3s var(--fluent-decelerate);
+    }
+
+    .error-card.visible {
+      display: flex;
+    }
+
+    .error-card svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Windows 11 Mica Prompt Input Box (Large Desktop Scale) */
+    .prompt-surface {
+      width: 100%;
+      background: var(--win-mica-elevated);
+      backdrop-filter: blur(32px) saturate(165%);
+      -webkit-backdrop-filter: blur(32px) saturate(165%);
+      border: 1.5px solid var(--win-border-card);
+      border-radius: var(--radius-window);
+      box-shadow: var(--win-shadow-card), var(--win-specular-top);
+      padding: 18px 20px 18px 26px;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition:
+        border-color 0.28s var(--fluent-standard),
+        box-shadow 0.32s var(--fluent-standard),
+        background-color 0.28s var(--fluent-standard),
+        transform 0.3s var(--fluent-spring);
+    }
+
+    /* Windows 11 Bottom Focus Accent Indicator */
+    .prompt-surface::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan), var(--neon-electric));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      transform: scaleX(0);
+      opacity: 0;
+      transition:
+        transform 0.38s var(--fluent-decelerate),
+        opacity 0.25s ease;
+    }
+
+    .prompt-surface:hover {
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    .prompt-surface:focus-within {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: var(--win-shadow-input-focus), var(--win-specular-top);
+    }
+
+    .prompt-surface:focus-within::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .prompt-textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      color: var(--win-text-primary);
+      font-family: inherit;
+      font-size: 17.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      min-height: 54px;
+      max-height: 220px;
+      padding: 6px 0;
+      user-select: text;
+    }
+
+    .prompt-textarea::placeholder {
+      color: var(--win-text-tertiary);
+    }
+
+    /* Primary Action Button (Send Arrow -> Stop Square) */
+    .primary-action-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-cyan) 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 8px 24px rgba(37, 99, 235, 0.42),
+        0 0 20px rgba(56, 189, 248, 0.28);
+      transition:
+        transform 0.3s var(--fluent-spring),
+        background 0.28s ease,
+        box-shadow 0.28s ease,
+        border-radius 0.28s var(--fluent-spring);
+    }
+
+    .primary-action-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 12px 28px rgba(37, 99, 235, 0.52),
+        0 0 26px rgba(56, 189, 248, 0.42);
+    }
+
+    .primary-action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .primary-action-btn.is-running {
+      background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+      border-radius: 15px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 8px 24px rgba(239, 68, 68, 0.42),
+        0 0 20px rgba(239, 68, 68, 0.28);
+    }
+
+    .primary-action-btn.is-running:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 12px 28px rgba(239, 68, 68, 0.55);
+    }
+
+    .primary-action-btn svg {
+      width: 23px;
+      height: 23px;
+      transition: transform 0.28s var(--fluent-spring);
+    }
+
+    /* ==========================================================================
+       10. WINDOWS 11 CONTENT DIALOG ("О ПРИЛОЖЕНИИ")
+       ========================================================================== */
+    .win-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 4, 10, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--fluent-decelerate);
+    }
+
+    .win-dialog-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .win-content-dialog {
+      width: 100%;
+      max-width: 480px;
+      background: var(--win-mica-solid);
+      border: 1px solid var(--win-border-card);
+      border-radius: 22px;
+      box-shadow: var(--win-shadow-flyout), var(--win-specular-dialog);
+      overflow: hidden;
+      transform: scale(0.93) translateY(12px);
+      transition: transform 0.36s var(--fluent-spring);
+    }
+
+    .win-dialog-backdrop.open .win-content-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .dialog-body {
+      padding: 28px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dialog-header-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dialog-logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dialog-logo-badge svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .dialog-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--win-text-primary);
+    }
+
+    .dialog-version {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      margin-top: 2px;
+    }
+
+    .dialog-description {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--win-text-secondary);
+    }
+
+    .dialog-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--track-surface);
+      border: 1px solid var(--win-border-subtle);
+    }
+
+    .dialog-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--win-text-primary);
+    }
+
+    .dialog-feature-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 8px var(--neon-cyan);
+      flex-shrink: 0;
+    }
+
+    .dialog-footer {
+      padding: 16px 28px;
+      background: rgba(0, 0, 0, 0.22);
+      border-top: 1px solid var(--win-border-subtle);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    html[data-theme="light"] .dialog-footer {
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .win-dialog-btn {
+      min-width: 124px;
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: transform 0.22s var(--fluent-spring), box-shadow 0.22s ease;
+    }
+
+    .win-dialog-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .win-dialog-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       11. KEYFRAME ANIMATIONS (60 FPS GPU-ACCELERATED)
+       ========================================================================== */
+    @keyframes fluentEntranceDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fluentEntranceUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes neonLetterPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 8px rgba(56, 189, 248, 0.85),
+          0 0 20px rgba(59, 130, 246, 0.62),
+          0 0 38px rgba(0, 210, 255, 0.38);
+      }
+      50% {
+        text-shadow:
+          0 0 12px rgba(125, 211, 252, 1),
+          0 0 28px rgba(56, 189, 248, 0.88),
+          0 0 50px rgba(59, 130, 246, 0.65);
+      }
+    }
+
+    @keyframes orbBreathePrimary {
+      0%, 100% {
+        transform: translate(-50%, -52%) scale(1);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.12);
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes orbBreatheActive {
+      0%, 100% {
+        transform: translate(-50%, -52%) scale(1.04);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.22);
+        opacity: 1;
+      }
+    }
+
+    @keyframes orbDriftLeft {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(35px, 25px) scale(1.08);
+      }
+    }
+
+    @keyframes orbDriftRight {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-40px, -28px) scale(1.1);
+      }
+    }
+
+    @keyframes watermarkFloat {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translate(-50%, -51.5%) scale(1.025) rotate(2deg);
+      }
+    }
+
+    @keyframes emblemHaloPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.68;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 0.96;
+      }
+    }
+
+    @keyframes emblemHaloActive {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.26);
+        opacity: 1;
+      }
+    }
+
+    @keyframes emblemActiveFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-5px) scale(1.05);
+      }
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(0.76);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes fluentProgressShimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE ADAPTATION FOR SMALLER WINDOWS
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .app-titlebar {
+        padding: 0 20px;
+        height: 66px;
+      }
+      .titlebar-subtag {
+        display: none;
+      }
+      .app-workspace {
+        padding: 24px 20px 44px;
+        gap: 30px;
+      }
+      .hero-emblem-container {
+        width: 82px;
+        height: 82px;
+      }
+      .hero-emblem-svg {
+        width: 72px;
+        height: 72px;
+      }
+      .prompt-surface {
+        padding: 14px 14px 14px 18px;
+        border-radius: 20px;
+      }
+      .prompt-textarea {
+        font-size: 16px;
+        min-height: 46px;
+      }
+      .primary-action-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       AMBIENT NEON AURA & FLUENT MICRO-GRID
+       ======================================================================== -->
+  <div id="ambientBackdrop" class="ambient-backdrop" aria-hidden="true">
+    <div class="neon-orb neon-orb-primary"></div>
+    <div class="neon-orb neon-orb-secondary"></div>
+    <div class="neon-orb neon-orb-tertiary"></div>
+  </div>
+  <div class="fluent-noise-grid" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       BACKGROUND WATERMARK LOGO ("ФОН" - TRUE TRANSPARENT CUTOUTS & SUBTLE PATTERN)
+       ======================================================================== -->
+  <div id="watermarkStage" class="watermark-stage" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- True transparent mask: white reveals the watermark, black punches true transparent holes -->
+        <mask id="watermarkTransparentMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <rect x="0" y="0" width="100" height="100" fill="black" />
+          <path
+            d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z"
+            fill="white"
+          />
+          <!-- Intersecting X-arcs punched out as true transparency -->
+          <path
+            d="M 22 22 Q 50 66 78 22"
+            stroke="black"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <path
+            d="M 22 78 Q 50 34 78 78"
+            stroke="black"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </mask>
+
+        <!-- Subtle geometric pattern overlay inside the watermark -->
+        <pattern id="watermarkSubtlePattern" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#38bdf8" stroke-width="0.65" stroke-opacity="0.16" />
+        </pattern>
+
+        <linearGradient id="watermarkSubtleGrad" x1="12" y1="12" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.09" />
+          <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.045" />
+          <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.08" />
+        </linearGradient>
+      </defs>
+
+      <!-- Masked 4-petal star with genuine transparent cutouts -->
+      <g mask="url(#watermarkTransparentMask)">
+        <rect x="0" y="0" width="100" height="100" fill="url(#watermarkSubtleGrad)" />
+        <rect x="0" y="0" width="100" height="100" fill="url(#watermarkSubtlePattern)" />
+      </g>
+
+      <!-- Delicate hairline contour -->
+      <path
+        d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z"
+        stroke="var(--watermark-stroke)"
+        stroke-width="0.6"
+        fill="none"
+      />
+    </svg>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING WINDOWS 11 TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="winToastPill" class="win-toast-pill" role="status" aria-live="polite">
+    <span class="toast-indicator"></span>
+    <span id="winToastText">Генерация началась</span>
+  </div>
+
+  <!-- ========================================================================
+       WINDOWS 11 TITLEBAR / HEADER
+       ======================================================================== -->
+  <header class="app-titlebar">
+    <div class="titlebar-brand">
+      <div class="titlebar-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="headerStarClip">
+              <path d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z" />
+            </clipPath>
+            <linearGradient id="neonArcGradTop" x1="22" y1="22" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d2ff" />
+              <stop offset="50%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+            <filter id="neonArcFilterSmall" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g clip-path="url(#headerStarClip)">
+            <path
+              d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z"
+              fill="var(--star-body-fill)"
+            />
+            <!-- Two intersecting neon blue arcs forming a curved X -->
+            <g filter="url(#neonArcFilterSmall)">
+              <path
+                d="M 22 22 Q 50 66 78 22"
+                stroke="url(#neonArcGradTop)"
+                stroke-width="4.2"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M 22 78 Q 50 34 78 78"
+                stroke="url(#neonArcGradTop)"
+                stroke-width="4.2"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="titlebar-name">
+        <span>A<span class="neon-letter-i">I</span></span>
+        <span>Presentation</span>
+        <span class="titlebar-subtag">V1.0</span>
+      </div>
+    </div>
+
+    <div class="titlebar-actions">
+      <button id="settingsToggleBtn" class="win-icon-button" type="button" title="Настройки" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <!-- Windows 11 Flyout Menu -->
+      <div id="settingsFlyout" class="win-flyout-menu" role="menu">
+        <div class="flyout-section-title" data-i18n="settingsHeader">Параметры приложения</div>
+
+        <!-- Theme Toggle Switch -->
+        <button id="themeRowBtn" class="flyout-row" type="button" role="menuitem">
+          <div class="flyout-row-left">
+            <span class="flyout-row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+            <div>
+              <div data-i18n="themeTitle">Тёмная тема</div>
+              <div id="themeSubtitle" style="font-size:12px;color:var(--win-text-tertiary);margin-top:1px;">Включена</div>
+            </div>
+          </div>
+          <span id="themeSwitchControl" class="win-toggle-switch checked" aria-hidden="true">
+            <span class="win-toggle-knob"></span>
+          </span>
+        </button>
+
+        <!-- Language Segmented Pill -->
+        <button id="langRowBtn" class="flyout-row" type="button" role="menuitem">
+          <div class="flyout-row-left">
+            <span class="flyout-row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+            <span data-i18n="langTitle">Язык интерфейса</span>
+          </div>
+          <span id="langSegmentedPill" class="win-segmented-pill" data-active="ru" aria-hidden="true">
+            <span class="win-segmented-thumb"></span>
+            <span class="win-segmented-label" data-val="ru">RU</span>
+            <span class="win-segmented-label" data-val="en">EN</span>
+          </span>
+        </button>
+
+        <div class="flyout-divider"></div>
+
+        <!-- About App Dialog Trigger -->
+        <button id="aboutRowBtn" class="flyout-row" type="button" role="menuitem">
+          <div class="flyout-row-left">
+            <span class="flyout-row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </span>
+            <span data-i18n="aboutTitle">О приложении</span>
+          </div>
+          <svg class="flyout-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CENTER WORKSPACE
+       ======================================================================== -->
+  <main class="app-workspace">
+    <!-- Center Emblem & Title -->
+    <section class="hero-showcase">
+      <div id="heroEmblemContainer" class="hero-emblem-container">
+        <div class="hero-emblem-ring" aria-hidden="true"></div>
+        <svg class="hero-emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="heroStarClip">
+              <path d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z" />
+            </clipPath>
+            <linearGradient id="heroNeonArcGrad" x1="22" y1="22" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d2ff" />
+              <stop offset="50%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+            <filter id="heroNeonGlowFilter" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="2.6" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g clip-path="url(#heroStarClip)">
+            <path
+              d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z"
+              fill="var(--star-body-fill)"
+            />
+            <!-- Two intersecting neon blue concave arcs forming an X inside the star -->
+            <g filter="url(#heroNeonGlowFilter)">
+              <path
+                d="M 22 22 Q 50 66 78 22"
+                stroke="url(#heroNeonArcGrad)"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M 22 78 Q 50 34 78 78"
+                stroke="url(#heroNeonArcGrad)"
+                stroke-width="3.6"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="hero-heading">
+        <span>A<span class="neon-letter-i">I</span></span>
+        <span>Presentation</span>
+      </h1>
+      <p id="heroSubtitleText" class="hero-subtitle">
+        Автономное создание структурированных презентаций PowerPoint с сохранением на Рабочий стол
+      </p>
+    </section>
+
+    <!-- Command Dock: Progress + Error + Large Input -->
+    <section class="command-dock">
+      <!-- Progress Card -->
+      <div id="progressCard" class="progress-card" role="region" aria-live="polite">
+        <div class="progress-header-row">
+          <div class="progress-phase-group">
+            <span class="phase-beacon"></span>
+            <span id="progressPhaseLabel" class="progress-phase-label">Создание слайдов в Холсте...</span>
+          </div>
+          <span id="progressCounterPill" class="progress-counter-pill">Прогресс 5% / 100%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="errorCard" class="error-card" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="errorCardText"></span>
+      </div>
+
+      <!-- Large Prompt Input Surface -->
+      <div class="prompt-surface">
+        <textarea
+          id="promptTextarea"
+          class="prompt-textarea"
+          rows="1"
+          placeholder="Кольца Сатурна, Леса Сибири"
+          aria-label="Тема презентации"
+        ></textarea>
+        <button id="primaryActionBtn" class="primary-action-btn" type="button" title="Создать презентацию">
+          <!-- Send Arrow Icon -->
+          <svg id="iconSend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+          <!-- Stop Square Icon -->
+          <svg id="iconStop" style="display:none" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="2.6"></rect>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+    <!-- ========================================================================
+       FOOTER DISCLAIMER
+       ======================================================================== -->
+  <footer class="app-footer-disclaimer">
+    <span data-i18n="footerDisclaimer">
+      Все презентации, сделанные приложением AI Presentation, сделаны искусственным интеллектом, рекомендуется проверять важные данные. © 2026 NULLER Studio Software
+    </span>
+  </footer>
+
+
+  <!-- ========================================================================
+       WINDOWS 11 CONTENT DIALOG ("О ПРИЛОЖЕНИИ")
+       ======================================================================== -->
+  <div id="aboutDialogBackdrop" class="win-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitleText">
+    <div class="win-content-dialog">
+      <div class="dialog-body">
+        <div class="dialog-header-row">
+          <div class="dialog-logo-badge">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="dialogStarClip">
+                  <path d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#dialogStarClip)">
+                <path
+                  d="M50 2 C53 29 71 47 98 50 C71 53 53 71 50 98 C47 71 29 53 2 50 C29 47 47 29 50 2 Z"
+                  fill="var(--star-body-fill)"
+                />
+                <path
+                  d="M 22 22 Q 50 66 78 22"
+                  stroke="#38bdf8"
+                  stroke-width="4.0"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M 22 78 Q 50 34 78 78"
+                  stroke="#38bdf8"
+                  stroke-width="4.0"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div id="dialogTitleText" class="dialog-title">AI Presentation</div>
+            <div class="dialog-version" data-i18n="dialogVersion">Версия 1.0 • Windows Desktop Edition</div>
+          </div>
+        </div>
+
+        <p id="dialogDescText" class="dialog-description">
+          Интеллектуальная система генерации презентаций PowerPoint (.pptx). Приложение проектирует структуру слайдов, проверяет сгенерированный скрипт на безопасность в отдельном изолированном чате и сохраняет готовый файл на Рабочий стол.
+        </p>
+
+        <div class="dialog-feature-list">
+          <div class="dialog-feature-item">
+            <span class="dialog-feature-dot"></span>
+            <span data-i18n="feat1">Генерация структурированных слайдов в Холсте (Canvas)</span>
+          </div>
+          <div class="dialog-feature-item">
+            <span class="dialog-feature-dot"></span>
+            <span data-i18n="feat2">Обязательный аудит безопасности кода перед выполнением</span>
+          </div>
+          <div class="dialog-feature-item">
+            <span class="dialog-feature-dot"></span>
+            <span data-i18n="feat3">Автосохранение результата (.pptx) на Рабочий стол и очистка</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button id="closeDialogBtn" class="win-dialog-btn" type="button" data-i18n="closeBtn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & REAL-TIME BACKEND SYNC
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const API_BASE = window.location.origin.startsWith("http") ? "" : "http://127.0.0.1:8000";
+
+      const I18N = {
+        ru: {
+          settingsHeader: "Параметры приложения",
+          themeTitle: "Тёмная тема",
+          themeOn: "Включена",
+          themeOff: "Выключена",
+          langTitle: "Язык интерфейса",
+          aboutTitle: "О приложении",
+          heroSubtitle: "Автономное создание структурированных презентаций PowerPoint с сохранением на Рабочий стол",
+          placeholder: "Кольца Сатурна, Леса Сибири",
+          sendTooltip: "Создать презентацию",
+          stopTooltip: "Остановить генерацию",
+          toastStart: "Генерация началась",
+          toastDone: "Генерация закончилась",
+          toastStopped: "Генерация остановлена",
+          phaseThinking: "Создание слайдов в Холсте...",
+          phaseSecurity: "Проверка кода на безопасность...",
+          phaseExecuting: "Сборка файла презентации (.pptx)...",
+          phaseCompressing: "Сжатие контекста памяти...",
+          phaseDone: "Презентация готова на Рабочем столе",
+          progressFmt: (pct) => `Прогресс ${pct}% / 100%`,
+          dialogVersion: "Версия 1.0 • Windows Desktop Edition",
+          dialogDesc: "Интеллектуальная система генерации презентаций PowerPoint (.pptx). Приложение проектирует структуру слайдов, проверяет сгенерированный скрипт на безопасность в отдельном изолированном чате и сохраняет готовый файл на Рабочий стол.",
+          feat1: "Генерация структурированных слайдов в Холсте (Canvas)",
+          feat2: "Обязательный аудит безопасности кода перед выполнением",
+          feat3: "Автосохранение результата (.pptx) на Рабочий стол и очистка",
+          closeBtn: "Закрыть",
+          footerDisclaimer: "Все презентации, сделанные приложением AI Presentation, сделаны искусственным интеллектом, рекомендуется проверять важные данные. © 2026 NULLER Studio Software"
+        },
+        en: {
+          settingsHeader: "Application Settings",
+          themeTitle: "Dark Theme",
+          themeOn: "Enabled",
+          themeOff: "Disabled",
+          langTitle: "Interface Language",
+          aboutTitle: "About",
+          heroSubtitle: "Autonomous PowerPoint presentation generator with Desktop export",
+          placeholder: "Rings of Saturn, Forests of Siberia",
+          sendTooltip: "Create presentation",
+          stopTooltip: "Stop generation",
+          toastStart: "Generation started",
+          toastDone: "Generation finished",
+          toastStopped: "Generation stopped",
+          phaseThinking: "Designing slides in Canvas...",
+          phaseSecurity: "Verifying script security...",
+          phaseExecuting: "Building PowerPoint file (.pptx)...",
+          phaseCompressing: "Compressing memory context...",
+          phaseDone: "Presentation ready on Desktop",
+          progressFmt: (pct) => `Progress ${pct}% / 100%`,
+          dialogVersion: "Version 1.0 • Windows Desktop Edition",
+          dialogDesc: "Intelligent PowerPoint (.pptx) presentation generation system. Designs structured slide decks, audits generated scripts in a clean isolated chat, and exports final files directly to your Desktop.",
+          feat1: "Structured slide generation in Canvas mode",
+          feat2: "Mandatory code security audit prior to execution",
+          feat3: "Direct Desktop (.pptx) export and automatic cleanup",
+          closeBtn: "Close",
+          footerDisclaimer: "All presentations created with AI Presentation are generated by artificial intelligence; verifying important information is recommended. © 2026 NULLER Studio Software"
+        }
+      };
+
+      /* Application State */
+      let currentLang = localStorage.getItem("ai_pres_lang") || "ru";
+      let currentTheme = localStorage.getItem("ai_pres_theme") || "dark";
+      let isAgentRunning = false;
+      let wasAgentRunning = false;
+      let manualStopTriggered = false;
+      let toastTimeoutId = null;
+      let hideProgressTimeoutId = null;
+      let isPollingInFlight = false;
+
+      /* Monotonic Progress Tracking */
+      let displayedProgress = 0;
+      let lastSeenCycle = 0;
+      let lastSeenActions = 0;
+      let lastSeenPhase = "IDLE";
+
+      /* DOM Elements */
+      const htmlRoot = document.documentElement;
+      const ambientBackdrop = document.getElementById("ambientBackdrop");
+      const watermarkStage = document.getElementById("watermarkStage");
+      const heroEmblemContainer = document.getElementById("heroEmblemContainer");
+
+      const toastPill = document.getElementById("winToastPill");
+      const toastText = document.getElementById("winToastText");
+
+      const settingsToggleBtn = document.getElementById("settingsToggleBtn");
+      const settingsFlyout = document.getElementById("settingsFlyout");
+      const themeRowBtn = document.getElementById("themeRowBtn");
+      const themeSwitchControl = document.getElementById("themeSwitchControl");
+      const themeSubtitle = document.getElementById("themeSubtitle");
+      const langRowBtn = document.getElementById("langRowBtn");
+      const langSegmentedPill = document.getElementById("langSegmentedPill");
+      const aboutRowBtn = document.getElementById("aboutRowBtn");
+
+      const progressCard = document.getElementById("progressCard");
+      const progressPhaseLabel = document.getElementById("progressPhaseLabel");
+      const progressCounterPill = document.getElementById("progressCounterPill");
+      const progressFill = document.getElementById("progressFill");
+
+      const errorCard = document.getElementById("errorCard");
+      const errorCardText = document.getElementById("errorCardText");
+
+      const promptTextarea = document.getElementById("promptTextarea");
+      const primaryActionBtn = document.getElementById("primaryActionBtn");
+      const iconSend = document.getElementById("iconSend");
+      const iconStop = document.getElementById("iconStop");
+
+      const aboutDialogBackdrop = document.getElementById("aboutDialogBackdrop");
+      const closeDialogBtn = document.getElementById("closeDialogBtn");
+
+      /* ======================================================================
+         UI HELPERS: TOAST, THEME & LANGUAGE
+         ====================================================================== */
+      function showWinToast(message, isCompleted = false) {
+        toastText.textContent = message;
+        toastPill.classList.toggle("is-done", isCompleted);
+        toastPill.classList.add("show");
+        clearTimeout(toastTimeoutId);
+        toastTimeoutId = setTimeout(() => {
+          toastPill.classList.remove("show");
+        }, 3200);
+      }
+
+      function applyThemeAndLocalization() {
+        const t = I18N[currentLang] || I18N.ru;
+        htmlRoot.setAttribute("data-theme", currentTheme);
+
+        const isDark = currentTheme === "dark";
+        themeSwitchControl.classList.toggle("checked", isDark);
+        themeSubtitle.textContent = isDark ? t.themeOn : t.themeOff;
+
+        langSegmentedPill.setAttribute("data-active", currentLang);
+
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const key = node.getAttribute("data-i18n");
+          if (t[key]) {
+            node.textContent = t[key];
+          }
+        });
+
+        document.getElementById("heroSubtitleText").textContent = t.heroSubtitle;
+        document.getElementById("dialogDescText").textContent = t.dialogDesc;
+        promptTextarea.placeholder = t.placeholder;
+        primaryActionBtn.title = isAgentRunning ? t.stopTooltip : t.sendTooltip;
+
+        if (progressCard.classList.contains("visible")) {
+          progressCounterPill.textContent = t.progressFmt(displayedProgress);
+          if (progressCard.classList.contains("completed")) {
+            progressPhaseLabel.textContent = t.phaseDone;
+          }
+        }
+      }
+
+      /* ======================================================================
+         SETTINGS FLYOUT & MODAL DIALOG INTERACTIONS
+         ====================================================================== */
+      function closeFlyoutMenu() {
+        settingsFlyout.classList.remove("open");
+        settingsToggleBtn.classList.remove("active");
+        settingsToggleBtn.setAttribute("aria-expanded", "false");
+      }
+
+      settingsToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !settingsFlyout.classList.contains("open");
+        settingsFlyout.classList.toggle("open", willOpen);
+        settingsToggleBtn.classList.toggle("active", willOpen);
+        settingsToggleBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      settingsFlyout.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+
+      document.addEventListener("click", () => {
+        closeFlyoutMenu();
+      });
+
+      themeRowBtn.addEventListener("click", () => {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        localStorage.setItem("ai_pres_theme", currentTheme);
+        applyThemeAndLocalization();
+      });
+
+      langRowBtn.addEventListener("click", () => {
+        currentLang = currentLang === "ru" ? "en" : "ru";
+        localStorage.setItem("ai_pres_lang", currentLang);
+        applyThemeAndLocalization();
+      });
+
+      aboutRowBtn.addEventListener("click", () => {
+        closeFlyoutMenu();
+        aboutDialogBackdrop.classList.add("open");
+      });
+
+      closeDialogBtn.addEventListener("click", () => {
+        aboutDialogBackdrop.classList.remove("open");
+      });
+
+      aboutDialogBackdrop.addEventListener("click", (e) => {
+        if (e.target === aboutDialogBackdrop) {
+          aboutDialogBackdrop.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeFlyoutMenu();
+          aboutDialogBackdrop.classList.remove("open");
+        }
+      });
+
+      /* ======================================================================
+         TEXTAREA AUTO-GROW & SUBMIT SHORTCUTS
+         ====================================================================== */
+      function resizePromptTextarea() {
+        promptTextarea.style.height = "auto";
+        const nextHeight = Math.min(promptTextarea.scrollHeight, 220);
+        promptTextarea.style.height = Math.max(54, nextHeight) + "px";
+      }
+
+      promptTextarea.addEventListener("input", resizePromptTextarea);
+
+      promptTextarea.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          if (!isAgentRunning) {
+            triggerStartOrStop();
+          }
+        }
+      });
+
+      /* ======================================================================
+         RUNNING VISUAL STATE & PROGRESS SYNCHRONIZATION
+         ====================================================================== */
+      function setVisualRunningState(running) {
+        const t = I18N[currentLang] || I18N.ru;
+        isAgentRunning = running;
+
+        primaryActionBtn.classList.toggle("is-running", running);
+        primaryActionBtn.title = running ? t.stopTooltip : t.sendTooltip;
+        iconSend.style.display = running ? "none" : "block";
+        iconStop.style.display = running ? "block" : "none";
+
+        heroEmblemContainer.classList.toggle("is-active", running);
+        ambientBackdrop.classList.toggle("active-boost", running);
+        watermarkStage.classList.toggle("generating", running);
+      }
+
+      function renderProgressBar(percent, phaseText, isCompleted = false) {
+        const t = I18N[currentLang] || I18N.ru;
+        const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+        displayedProgress = clamped;
+
+        progressCard.classList.add("visible");
+        progressCard.classList.toggle("completed", isCompleted);
+        progressFill.style.width = `${clamped}%`;
+        progressPhaseLabel.textContent = phaseText;
+        progressCounterPill.textContent = t.progressFmt(clamped);
+      }
+
+      function showErrorCard(message) {
+        if (!message) {
+          errorCard.classList.remove("visible");
+          errorCardText.textContent = "";
+          return;
+        }
+        errorCardText.textContent = message;
+        errorCard.classList.add("visible");
+      }
+
+      async function triggerStartOrStop() {
+        const t = I18N[currentLang] || I18N.ru;
+
+        if (isAgentRunning) {
+          manualStopTriggered = true;
+          try {
+            await fetch(`${API_BASE}/api/agent/stop`, { method: "POST" });
+          } catch (_) {
+            /* Ignore network glitches during stop */
+          }
+          return;
+        }
+
+        const topicValue = promptTextarea.value.trim();
+        if (!topicValue) {
+          promptTextarea.focus();
+          return;
+        }
+
+        /* Immediately clear input field upon sending */
+        promptTextarea.value = "";
+        resizePromptTextarea();
+
+        /* Reset progress tracking */
+        manualStopTriggered = false;
+        displayedProgress = 5;
+        lastSeenCycle = 1;
+        lastSeenActions = 0;
+        lastSeenPhase = "THINKING";
+        clearTimeout(hideProgressTimeoutId);
+
+        showErrorCard("");
+        renderProgressBar(5, t.phaseThinking, false);
+        setVisualRunningState(true);
+        wasAgentRunning = true;
+        showWinToast(t.toastStart, false);
+
+        try {
+          const response = await fetch(`${API_BASE}/api/agent/start`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: topicValue })
+          });
+
+          if (!response.ok) {
+            const payload = await response.json().catch(() => ({}));
+            throw new Error(payload.detail || `HTTP ${response.status}`);
+          }
+        } catch (err) {
+          setVisualRunningState(false);
+          wasAgentRunning = false;
+          progressCard.classList.remove("visible", "completed");
+          showErrorCard(err.message || "Ошибка подключения к серверу AI Presentation.");
+        }
+      }
+
+      primaryActionBtn.addEventListener("click", triggerStartOrStop);
+
+      function reconcileBackendState(st) {
+        const t = I18N[currentLang] || I18N.ru;
+
+        if (st.last_error) {
+          showErrorCard(st.last_error);
+        } else if (st.is_running) {
+          showErrorCard("");
+        }
+
+        const cycle = typeof st.cycle_count === "number" ? st.cycle_count : 1;
+        const actions = typeof st.actions_executed === "number" ? st.actions_executed : 0;
+        const phase = st.phase || "THINKING";
+
+        if (st.is_running) {
+          clearTimeout(hideProgressTimeoutId);
+
+          let computedPct = displayedProgress;
+          if (cycle > lastSeenCycle) {
+            computedPct += (cycle - lastSeenCycle) * 12;
+            lastSeenCycle = cycle;
+          }
+          if (actions > lastSeenActions) {
+            computedPct += (actions - lastSeenActions) * 25;
+            lastSeenActions = actions;
+          }
+          if (phase !== lastSeenPhase) {
+            if (phase === "SECURITY_CHECK") computedPct += 8;
+            else if (phase === "EXECUTING") computedPct += 12;
+            else if (phase === "COMPRESSING_MEMORY") computedPct += 5;
+            lastSeenPhase = phase;
+          }
+
+          const backendPct = typeof st.progress_percent === "number" ? st.progress_percent : 0;
+          const nextPct = Math.min(99, Math.max(displayedProgress, computedPct, backendPct));
+
+          let phaseText = t.phaseThinking;
+          if (phase === "SECURITY_CHECK") phaseText = t.phaseSecurity;
+          else if (phase === "EXECUTING") phaseText = t.phaseExecuting;
+          else if (phase === "COMPRESSING_MEMORY") phaseText = t.phaseCompressing;
+
+          renderProgressBar(nextPct, phaseText, false);
+        } else if (wasAgentRunning) {
+          setVisualRunningState(false);
+          wasAgentRunning = false;
+
+          if (phase === "DONE") {
+            renderProgressBar(100, t.phaseDone, true);
+            showWinToast(t.toastDone, true);
+
+            hideProgressTimeoutId = setTimeout(() => {
+              progressCard.classList.remove("visible", "completed");
+            }, 4600);
+          } else {
+            progressCard.classList.remove("visible", "completed");
+            showWinToast(manualStopTriggered ? t.toastStopped : t.toastDone, false);
+          }
+        }
+      }
+
+      async function pollAgentTelemetry() {
+        if (isPollingInFlight) return;
+        isPollingInFlight = true;
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 2500);
+          const res = await fetch(`${API_BASE}/api/agent/state`, { signal: controller.signal });
+          clearTimeout(timeoutId);
+
+          if (res.ok) {
+            const st = await res.json();
+            if (st.is_running && !isAgentRunning) {
+              setVisualRunningState(true);
+              wasAgentRunning = true;
+            }
+            reconcileBackendState(st);
+          }
+        } catch (_) {
+          /* Backend temporarily unreachable */
+        } finally {
+          isPollingInFlight = false;
+        }
+      }
+
+      /* Initialize */
+      applyThemeAndLocalization();
+      setInterval(pollAgentTelemetry, 900);
+    })();
+  </script>
+</body>
+</html>
